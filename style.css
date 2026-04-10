@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
@@ -5,54 +9,76 @@ body {
   color: white;
 }
 
+/* App container */
 .app {
-  max-width: 400px;
+  max-width: 500px;
+  width: 100%;
   margin: auto;
-  padding: 20px;
+  padding: 16px;
   text-align: center;
 }
 
+/* Headings */
 h1 {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  font-size: clamp(20px, 5vw, 28px);
 }
 
+h2 {
+  font-size: clamp(18px, 4.5vw, 24px);
+}
+
+/* Panels */
 .card-panel {
   background: #111;
-  padding: 20px;
+  padding: 16px;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
+/* Fields */
 .field {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
+/* Roles */
 .roles {
-  margin: 20px 0;
+  margin: 16px 0;
 }
 
+/* Each role row */
 .role {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 10px;
   margin: 10px 0;
+  flex-wrap: wrap; /* KEY FIX */
 }
 
+/* Inputs */
 input {
-  width: 60px;
-  padding: 6px;
+  width: 70px;
+  max-width: 100%;
+  padding: 8px;
   border-radius: 6px;
   border: none;
   text-align: center;
+  font-size: 16px;
 }
 
+/* Buttons */
 button {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   border-radius: 10px;
   border: none;
   font-size: 16px;
   cursor: pointer;
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
 .primary {
@@ -69,13 +95,15 @@ button {
   display: none;
 }
 
+/* CARD (RESPONSIVE FIX 🔥) */
 .card {
-  margin: 40px auto;
-  width: 200px;
-  height: 260px;
+  margin: 30px auto;
+  width: min(80vw, 260px);   /* responsive width */
+  height: min(100vw, 320px); /* responsive height */
   perspective: 1000px;
 }
 
+/* Card inner */
 .card-inner {
   width: 100%;
   height: 100%;
@@ -84,11 +112,14 @@ button {
   position: relative;
 }
 
+/* Flip */
 .card.flip .card-inner {
   transform: rotateY(180deg);
 }
 
-.card-front, .card-back {
+/* Card faces */
+.card-front,
+.card-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -96,9 +127,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: clamp(16px, 4vw, 20px);
   text-align: center;
-  padding: 10px;
+  padding: 12px;
   backface-visibility: hidden;
 }
 
@@ -110,6 +141,20 @@ button {
   background: linear-gradient(135deg, #ff1744, #880e4f);
   transform: rotateY(180deg);
 }
+
+/* Disabled inputs */
 input:disabled {
   opacity: 0.4;
+}
+
+/* 📱 EXTRA SMALL DEVICES */
+@media (max-width: 350px) {
+  .role {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  input {
+    width: 100%;
+  }
 }
