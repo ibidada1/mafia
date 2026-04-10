@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mafia Role Dealer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <h1>🕵️ Mafia Dealer</h1>
+
+    <!-- Setup -->
+    <div id="setup" class="card-panel">
+      <h2>Game Setup</h2>
+
+      <div class="field">
+        <label>Players</label>
+        <input type="number" id="playerCount" min="3" value="5">
+      </div>
+
+      <div class="roles">
+  <div class="role">
+    <span>😈 Mafia</span>
+    <input type="number" id="mafiaCount" value="1">
+  </div>
+
+  <div class="role">
+    <span>
+      <input type="checkbox" id="doctorToggle" checked 
+        onchange="toggleRoleInput('doctorToggle','doctorCount')">
+      🩺 Doctor
+    </span>
+    <input type="number" id="doctorCount" value="1">
+  </div>
+
+  <div class="role">
+    <span>
+      <input type="checkbox" id="detectiveToggle" checked 
+        onchange="toggleRoleInput('detectiveToggle','detectiveCount')">
+      🕵️ Detective
+    </span>
+    <input type="number" id="detectiveCount" value="1">
+  </div>
+</div>
+
+      <button class="primary" onclick="startGame()">Start Game</button>
+    </div>
+
+    <!-- Game -->
+    <div id="game" class="hidden">
+      <h2 id="playerLabel"></h2>
+
+      <div class="card" onclick="revealRole()">
+        <div class="card-inner">
+          <div class="card-front">Pass to Player 1</div>
+          <div class="card-back" id="roleText">Role</div>
+        </div>
+      </div>
+
+      <button class="secondary hidden" id="nextBtn" onclick="nextCard()">Next</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
